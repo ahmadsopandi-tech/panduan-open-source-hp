@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cara Kontribusi Open Source via HP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #22d3ee;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 100px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+        
+        header::after {
+            content: "";
+            position: absolute;
+            bottom: -70px;
+            left: -70px;
+            width: 250px;
+            height: 250px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .author {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .author i {
+            color: var(--secondary);
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        /* Navigation */
+        nav {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 15px 0;
+        }
+        
+        .nav-item {
+            margin: 5px 15px;
+            padding: 8px 15px;
+            border-radius: 30px;
+            background: var(--light);
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Main Content */
+        main {
+            padding: 60px 0;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-title i {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .step {
+            display: flex;
+            margin-bottom: 25px;
+            align-items: flex-start;
+        }
+        
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .step-title {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .step-description {
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+        
+        .step-tip {
+            background: rgba(34, 211, 238, 0.1);
+            border-left: 4px solid var(--secondary);
+            padding: 12px 15px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+            color: var(--dark);
+        }
+        
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .tool-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .tool-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .tool-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .tool-description {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        .tips-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+        
+        .tips-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .tips-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .tips-list i {
+            color: var(--success);
+            margin-right: 15px;
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section {
+                padding: 25px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .nav-container {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+            
+            .nav-item {
+                white-space: nowrap;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .author {
+                font-size: 1rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .step {
+                flex-direction: column;
+            }
+            
+            .step-number {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>Cara Kontribusi Open Source via HP</h1>
+                <div class="author">
+                    <i class="fas fa-user-circle"></i>
+                    By Ahmad Sopandi
+                </div>
+                <p class="subtitle">
+                    Panduan lengkap untuk berkontribusi pada proyek open source langsung dari smartphone Anda. 
+                    Mulai dari pemula hingga tingkat lanjutan.
+                </p>
+            </div>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container">
+            <div class="nav-container">
+                <a href="#intro" class="nav-item">Pengantar</a>
+                <a href="#prep" class="nav-item">Persiapan</a>
+                <a href="#steps" class="nav-item">Langkah-langkah</a>
+                <a href="#tools" class="nav-item">Aplikasi</a>
+                <a href="#tips" class="nav-item">Tips</a>
+                <a href="#conclusion" class="nav-item">Penutup</a>
+            </div>
+        </div>
+    </nav>
+    
+    <main>
+        <div class="container">
+            <!-- Pengantar Section -->
+            <section id="intro" class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-book-open"></i>
+                    Pengantar
+                </h2>
+                <p>
+                    Open source adalah gerakan kolaboratif di mana kode sumber perangkat lunak dibagikan secara terbuka 
+                    untuk dapat dipelajari, dimodifikasi, dan didistribusikan. Berkontribusi pada proyek open source 
+                    adalah cara terbaik untuk meningkatkan keterampilan programming, membangun portofolio, dan terhubung 
+                    dengan komunitas developer global.
+                </p>
+                <p style="margin-top: 15px;">
+                    Panduan ini khusus dirancang untuk Anda yang ingin berkontribusi open source hanya menggunakan 
+                    smartphone (HP). Dengan perkembangan teknologi mobile, kini Anda dapat melakukan hampir semua 
+                    aktivitas development langsung dari genggaman!
+                </p>
+            </section>
+            
+            <!-- Persiapan Section -->
+            <section id="prep" class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-clipboard-list"></i>
+                    Persiapan
+                </h2>
+                <p>
+                    Sebelum memulai kontribusi, ada beberapa hal yang perlu Anda siapkan:
+                </p>
+                
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Akun GitHub</h3>
+                        <p class="step-description">
+                            Buat akun GitHub gratis di github.com. GitHub adalah platform terbesar untuk hosting 
+                            dan kolaborasi proyek open source.
+                        </p>
+                        <div class="step-tip">
+                            <strong>Tip:</strong> Gunakan nama profesional dan foto yang jelas untuk profil Anda.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Aplikasi Pendukung</h3>
+                        <p class="step-description">
+                            Install aplikasi yang akan memudahkan Anda berkontribusi via HP. Lihat bagian "Aplikasi" 
+                            untuk rekomendasi lengkap.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Pengetahuan Dasar Git</h3>
+                        <p class="step-description">
+                            Pelajari konsep dasar Git seperti repository, commit, branch, dan pull request. 
+                            Anda tidak perlu menghafal semua command, tapi pahami alur kerjanya.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Koneksi Internet Stabil</h3>
+                        <p class="step-description">
+                            Pastikan Anda memiliki koneksi internet yang cukup stabil untuk clone repository, 
+                            push changes, dan komunikasi dengan maintainer.
+                        </p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Langkah-langkah Section -->
+            <section id="steps" class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-tasks"></i>
+                    Langkah-langkah Kontribusi
+                </h2>
+                
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Cari Proyek yang Cocok</h3>
+                        <p class="step-description">
+                            Gunakan GitHub Explore atau cari proyek dengan label "good first issue", "help wanted", 
+                            atau "beginner friendly". Pilih proyek yang sesuai dengan minat dan skill level Anda.
+                        </p>
+                        <div class="step-tip">
+                            <strong>Tip:</strong> Fokus pada proyek yang Anda gunakan atau minati. Kontribusi akan lebih bermakna!
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Fork Repository</h3>
+                        <p class="step-description">
+                            Buka halaman repository target, klik tombol "Fork" untuk membuat salinan di akun GitHub Anda. 
+                            Ini menjadi workspace pribadi Anda.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Clone ke HP</h3>
+                        <p class="step-description">
+                            Gunakan aplikasi seperti GitJournal atau Acode untuk clone repository forked ke HP Anda. 
+                            Ini memungkinkan Anda mengedit file secara offline.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Buat Branch Baru</h3>
+                        <p class="step-description">
+                            Buat branch baru untuk setiap fitur/fix yang Anda kerjakan. Beri nama yang deskriptif 
+                            seperti "fix-typo-readme" atau "add-mobile-responsive".
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Lakukan Perubahan</h3>
+                        <p class="step-description">
+                            Edit file menggunakan code editor mobile. Untuk perubahan kecil, Anda bisa langsung 
+                            edit di GitHub mobile interface.
+                        </p>
+                        <div class="step-tip">
+                            <strong>Tip:</strong> Gunakan keyboard eksternal untuk pengalaman mengetik yang lebih nyaman.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Commit Perubahan</h3>
+                        <p class="step-description">
+                            Lakukan commit dengan pesan yang jelas dan deskriptif. Format yang baik: "type: subject" 
+                            contoh: "fix: correct spelling error in documentation".
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">7</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Push ke GitHub</h3>
+                        <p class="step-description">
+                            Push branch Anda ke repository forked di GitHub. Ini akan membuat perubahan Anda tersedia 
+                            untuk diajukan ke proyek asli.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">8</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Buat Pull Request</h3>
+                        <p class="step-description">
+                            Buka halaman repository Anda di GitHub, klik "New Pull Request". Jelaskan perubahan Anda 
+                            dengan jelas, ikuti template PR jika tersedia.
+                        </p>
+                        <div class="step-tip">
+                            <strong>Tip:</strong> Sertakan screenshot jika perubahan Anda bersifat visual.
+                      </div>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">9</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Tanggapi Review</h3>
+                        <p class="step-description">
+                            Pantau notifikasi GitHub untuk review dari maintainer. Lakukan perubahan yang diminta 
+                            dan komunikasikan dengan sopan.
+                        </p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Aplikasi Section -->
+            <section id="tools" class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-mobile-alt"></i>
+                    Aplikasi Pendukung untuk HP
+                </h2>
+                <p>
+                    Berikut aplikasi yang akan sangat membantu kontribusi open source dari HP:
+                </p>
+                
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fab fa-github"></i>
+                        </div>
+                        <h3 class="tool-name">GitHub Mobile</h3>
+                        <p class="tool-description">
+                            Aplikasi resmi GitHub untuk manage issues, PR, dan code review langsung dari HP.
+                        </p>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="tool-name">Acode</h3>
+                        <p class="tool-description">
+                            Code editor lengkap dengan Git integration, syntax highlighting, dan FTP support.
+                        </p>
+                    </div>
+                    
+                    <div class="tool-card">
+                      <div class="tool-icon">
+                            <i class="fas fa-terminal"></i>
+                        </div>
+                        <h3 class="tool-name">Termux</h3>
+                        <p class="tool-description">
+                            Terminal emulator dengan package manager Linux, ideal untuk Git command line.
+                        </p>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <h3 class="tool-name">GitJournal</h3>
+                        <p class="tool-description">
+                            Markdown editor dengan Git integration, cocok untuk dokumentasi dan file teks.
+                        </p>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-keyboard"></i>
+                        </div>
+                        <h3 class="tool-name">Hacker's Keyboard</h3>
+                        <p class="tool-description">
+                            Keyboard khusus programmer dengan shortcut keys dan layout yang nyaman.
+                        </p>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <div class="tool-icon">
+                            <i class="fas fa-browser"></i>
+                        </div>
+                        <h3 class="tool-name">Firefox Mobile</h3>
+                        <p class="tool-description">
+                            Browser dengan support add-ons seperti GitHub Gist dan developer tools.
+                        </p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Tips Section -->
+            <section id="tips" class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-lightbulb"></i>
+                    Tips & Trik Kontribusi via HP
+                </h2>
+                
+                <ul class="tips-list">
+                    <li>
+                      <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Start Small:</strong> Mulai dengan perbaikan kecil seperti typo, broken link, atau dokumentasi. 
+                            Ini membantu Anda memahami alur kerja tanpa tekanan.
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Baca CONTRIBUTING.md:</strong> Setiap proyek biasanya memiliki file ini. Baca dengan teliti 
+                            sebelum mulai kontribusi untuk mengikuti standar yang berlaku.
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Komunikasi yang Jelas:</strong> Gunakan bahasa yang sopan dan jelas dalam PR dan issue. 
+                            Jelaskan "mengapa" dan "bagaimana" perubahan Anda.
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Manajemen Waktu:</strong> Bagi waktu Anda untuk mengerjakan kontribusi. 30-60 menit per hari 
+                            lebih baik dari sekadar maraton di akhir pekan.
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Backup Data:</strong> Selalu commit dan push perubahan secara berkala. Jangan biarkan 
+                            pekerjaan Anda hanya tersimpan di HP.
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Bergabung Komunitas:</strong> Ikuti diskusi di GitHub Discussions, Discord, atau Slack 
+                            proyek. Banyak yang bisa dipelajari dari komunitas.
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Jangan Takut Ditolak:</strong> PR ditolak itu wajar. Anggap sebagai pembelajaran dan 
+                            tanyakan feedback untuk perbaikan.
+                        </div>
+                    </li>
+                    <li>
+                      <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Gunakan Template:</strong> Manfaatkan template PR dan issue jika tersedia. Ini membantu 
+                            maintainer memahami kontribusi Anda dengan cepat.
+                        </div>
+                    </li>
+                </ul>
+            </section>
+            
+            <!-- Penutup Section -->
+            <section id="conclusion" class="section">
+                <h2 class="section-title">
+                    <i class="fas fa-flag-checkered"></i>
+                    Penutup
+                </h2>
+                <p>
+                    Berkontribusi pada open source via HP bukan lagi hal yang mustahil berkat perkembangan teknologi mobile. 
+                    Dengan persiapan yang tepat dan aplikasi pendukung yang memadai, Anda dapat menjadi bagian dari 
+                    komunitas global yang memajukan teknologi.
+                </p>
+                <p style="margin-top: 15px;">
+                    Ingatlah bahwa setiap kontribusi, sekecil apapun, memiliki nilai. Dari memperbaiki typo hingga 
+                    menambah fitur baru, semuanya membantu proyek menjadi lebih baik. Yang terpenting adalah konsistensi 
+                    dan semangat untuk belajar.
+                </p>
+                <p style="margin-top: 15px;">
+                    Selamat berkontribusi! Semoga panduan ini bermanfaat untuk perjalanan Anda di dunia open source.
+                </p>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="https://github.com" class="cta-button" target="_blank">
+                        <i class="fab fa-github"></i> Mulai Kontribusi Sekarang
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2023 Cara Kontribusi Open Source via HP by Ahmad Sopandi</p>
+                <div class="social-links">
+                    <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+                <p>Dibuat dengan <i class="fas fa-heart" style="color: #e53e3e;"></i> untuk komunitas open source Indonesia</p>
+            </div>
+            </div>
+    </footer>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add active class to nav items on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href').substring(1) === current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
